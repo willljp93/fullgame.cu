@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, plans } from '../config';
+const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}` : '#contacto';
+const perks = [
+  ['Baja latencia', 'Red pensada para juegos en línea: rutas cortas y sin saturación en horas pico.'],
+  ['Sin cortes', 'Vigilamos la red todos los días y corregimos fallas antes de que las notes.'],
+  ['Soporte cercano', 'Hablas con personas que conocen tu zona y resuelven tu problema.'],
+];
+---
+<Base title="FullGame | Internet Wi-Fi sin lag">
+  <header class="top">
+    <a href="/" class="brand"><img src="/logo.png" srcset="/logo.png 1x, /logo@2x.png 2x" width="200" height="43" alt="FullGame" /></a>
+    <nav><a href="#por-que">Por qué FullGame</a><a href="#planes">Planes</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn btn-sm" href={wa}>Contratar</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1 class="glitch">Wi-Fi sin lag para todo tu hogar.</h1>
+        <p class="lead">FullGame lleva internet estable y de baja latencia a tu casa, para jugar, ver series y trabajar al mismo tiempo.</p>
+        <div class="actions"><a class="btn" href="#planes">Ver planes</a><a class="btn btn-ghost" href="#contacto">Hablar con nosotros</a></div>
+      </div>
+      <img class="mark" src="/mark.png" width="172" height="172" alt="" />
+    </section>
+
+    <section id="por-que" class="wrap">
+      <h2>Hecho para que nada se congele</h2>
+      <ul class="perks">{perks.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+    </section>
+
+    <section id="planes" class="wrap">
+      <h2>Elige tu plan</h2>
+      <div class="plans">
+        {plans.map(p => (
+          <article class:list={['plan', { featured: p.featured }]}>
+            <h3>{p.name}</h3>
+            <p class="speed">{p.speed}<span> Mbps</span></p>
+            <p class="price">{p.price ? `$${p.price} al mes` : 'Consulta el precio'}</p>
+            <p class="note">{p.note}</p>
+            <ul>{p.items.map(i => <li>{i}</li>)}</ul>
+            <a class="btn" href={wa}>Contratar {p.name}</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="contacto" class="wrap">
+      <h2>¿Hay cobertura en tu zona?</h2>
+      <p class="lead">Escríbenos tu dirección y te respondemos si podemos llevarte el servicio.</p>
+      <div class="actions">
+        {site.whatsapp && <a class="btn" href={wa}>Escribir por WhatsApp</a>}
+        {site.email && <a class="btn btn-ghost" href={`mailto:${site.email}`}>{site.email}</a>}
+        {!site.whatsapp && !site.email && <p class="note">Agrega tu WhatsApp o correo en <code>src/config.ts</code>.</p>}
+      </div>
+    </section>
+  </main>
+
+  <footer><img src="/favicon.png" width="43" height="43" alt="" /><span>© {new Date().getFullYear()} FullGame. Todos los derechos reservados.</span></footer>
+</Base>

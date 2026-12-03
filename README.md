@@ -4,7 +4,7 @@ Sitio estático: Astro genera HTML/CSS en `dist/`. No usa PHP ni servidor de apl
 `dist/` no se guarda en Git: se genera con `npm run build` o la descargas de GitHub (ver sección 4).
 
 ## 1. Editar contenido (opcional)
-- `src/config.ts`: WhatsApp, correo, planes y precios (precio vacío = "Consulta el precio").
+- `src/config.ts`: teléfono, WhatsApp, mapa y los textos de las secciones (por qué, cómo funciona, equipos).
 - `src/pages/index.astro`: textos. `src/styles/global.css`: colores y estilos.
 
 Para recompilar (requiere Node 22.23.4 o superior):
